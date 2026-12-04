@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026: Ayuda</title>
+
+    <meta name="author" content="Alejandro Fernández García" />
+    <meta name="description" content="Documento ayuda.html del proyecto LaVuelta2026" />
+    <meta name="keywords" content="La Vuelta 2026, ayuda, guía de navegación, secciones, sitio web" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--Enlace al icono-->
+    <link rel="icon" href="multimedia/favicon.ico" />
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+
+    <!-- Enlace al script del menú adaptativo -->
+    <script src="js/menu.js" defer></script>
+    <!-- Enlace al script del buscador -->
+    <script src="js/buscador.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1><a href="index.html">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" title="Página principal de LaVuelta2026">Inicio</a>
+            <a href="ciclista.html" title="Información sobre el ciclista">Ciclista</a>
+            <a href="equipo.html" title="Información sobre el equipo">Equipo</a>
+            <a href="etapa.html" title="Información sobre la etapa">Etapa</a>
+            <a href="meteorologia.html" title="Información meteorológica">Meteorología</a>
+            <a href="clasificaciones.php" title="Clasificaciones de la carrera">Clasificaciones</a>
+            <a href="juegos.html" title="Juegos interactivos de la carrera">Juegos</a>
+            <a href="ayuda.html" title="Ayuda sobre la navegación del sitio" aria-current="page">Ayuda</a>
+        </nav>
+    </header>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda">
+                <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" />
+            </label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Acceso a la zona de administración">
+            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" />
+            Admin
+        </a>
+    </div>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li>&gt;&gt;</li>
+            <li>Ayuda</li>
+        </ol>
+    </nav>
+    <main>
+        <h2>Ayuda</h2>
+        <p>
+            Esta sección sirve como guía para la navegación y el uso de los contenidos del sitio web oficial de LaVuelta2026.
+            El portal dispone de un menú de navegación adaptable (con botón desplegable en dispositivos móviles y tabletas),
+            un sistema de migas de pan para orientarse en la jerarquía del sitio y un bloque de herramientas bajo la cabecera
+            que agrupa el buscador interactivo (para localizar y resaltar términos en la página actual pulsando la tecla Intro
+            o la lupa) junto con el enlace de acceso a la zona privada de administración (Admin).
+        </p>
+        <!-- contenido de ayuda.html  -->
+        <section>
+            <h3>Inicio</h3>
+            <p>
+                Punto de entrada al sitio web oficial de La Vuelta 2026. Ofrece una visión general de la competición
+                ciclista, acceso al menú de navegación principal para explorar las distintas secciones del portal y un
+                carrusel dinámico de imágenes desarrollado con jQuery y la API de Flickr que presenta instantáneas de la
+                carrera con transición automática cada 3 segundos y diseño adaptable a dispositivos móviles. Debajo del
+                carrusel de imágenes incorpora dinámicamente una sección de "Noticias" gestionada mediante la clase
+                Noticias en el script noticias.js, que consulta el servicio web TheNewsAPI mediante fetch() y promesas
+                para obtener noticias en formato JSON sobre la Vuelta Ciclista a España 2026, procesa la información y
+                la inserta en la página utilizando jQuery mostrando el titular, la entradilla y el enlace a la fuente de
+                cada noticia.
+            </p>
+        </section>
+        <section>
+            <h3>Ciclista</h3>
+            <p>
+                Ofrece información detallada sobre el corredor Xavier Finlay Xavier Pickering del equipo Team Jayco
+                AlUla. Incluye sus datos personales con imágenes adaptables según el dispositivo (móvil, tablet y
+                escritorio), su trayectoria en equipos anteriores, una tabla con los datos y resultados deportivos del
+                ciclista y reproductores multimedia tanto de vídeo (presentación del equipo) como de audio (historia del
+                Team Jayco AlUla).
+            </p>
+        </section>
+        <section>
+            <h3>Clasificaciones</h3>
+            <p>
+                Vista dinámica en PHP (clasificaciones.php) implementada siguiendo el patrón Modelo-Vista-Controlador (MVC)
+                mediante las clases ControladorClasificaciones y GestorBaseDatos. Consulta la base de datos MySQL
+                lavuelta2026 para detectar la última etapa cargada y mostrar en tablas formateadas las tres clasificaciones
+                oficiales tras la disputa de la etapa asignada (Etapa 8, Puçol a Xeraco): la clasificación individual de la
+                etapa, la clasificación general individual acumulada (considerando bonificaciones, penalizaciones y
+                abandonos) y la clasificación general por equipos (sumando los tres mejores tiempos de cada equipo por etapa).
+            </p>
+        </section>
+        <section>
+            <h3>Equipo</h3>
+            <p>
+                Presenta los datos identificativos del Team Jayco AlUla (código UCI, país, director del equipo,
+                categoría y enlace a su ficha oficial en La Vuelta) generados dinámicamente mediante JavaScript, junto
+                con la plantilla de corredores cargada desde datos JSON y mostrada en tarjetas individuales ordenadas por
+                dorsal con nombre, icono representativo de 128x128 píxeles, fecha de nacimiento y nacionalidad.
+            </p>
+        </section>
+        <section>
+            <h3>Etapa</h3>
+            <p>
+                Permite cargar localmente el archivo XML de la etapa asignada (etapaEsquema.xml) desde la máquina cliente
+                mediante el API File de HTML5 y el control selector de archivos integrado en el documento. Gestionada por
+                la clase Etapa en el script etapa.js con apoyo de jQuery, la lectura y el procesamiento del archivo XML
+                actualizan dinámicamente el encabezado principal con el número de etapa, las localidades de salida y meta
+                y la fecha, y construyen las distintas secciones de contenido de la Etapa 8 (Puçol a Xeraco): "Datos"
+                (longitud, desnivel, coordenadas de salida y meta, tiempo del ganador y enlaces a las referencias
+                oficiales en una nueva pestaña), "Clasificaciones" (clasificación de la etapa, clasificación general y
+                clasificación general por equipos en listas ordenadas), "Multimedia" (galería de fotografías, vídeo y
+                audio redimensionados) y "Altimetría" (gráfico vectorial altimetria.svg). A continuación, debajo de la
+                altimetría, la clase CargadorKML en etapa.js lee mediante fetch() el archivo etapa.kml, procesa el punto
+                de salida y todos los puntos del recorrido y los representa en una sección "Mapa dinámico" dentro de un
+                bloque div utilizando la biblioteca cartográfica Leaflet (versión estable 1.9.4) con cartografía de
+                OpenStreetMap, centrado en la salida (Puçol) con su marcador, una línea visible del trazado completo y
+                diseño adaptable para dispositivos móviles, tabletas y escritorio definido en layout.css. Una vez
+                procesado el archivo, los controles de selección del fichero XML se eliminan automáticamente del documento.
+            </p>
+        </section>
+        <section>
+            <h3>Juegos</h3>
+            <p>
+                Contiene actividades interactivas sobre la carrera, destacando el juego de preguntas "¿Conoces la etapa?".
+                A través de un formulario con preguntas de variada tipología (selectores desplegables, botones de opción excluyentes de tipo radio,
+                fechas y campos numéricos) cuyas respuestas correctas se integran en el marcado mediante atributos de datos, los participantes
+                pueden evaluar sus conocimientos gracias al script de procesamiento formulario.js. Al pulsar el botón de envío, el manejador de eventos
+                analiza las respuestas y añade dinámicamente debajo del formulario un párrafo de calificación con el nombre del usuario, el número
+                de aciertos obtenidos, la valoración de dureza de la etapa seleccionada en el control deslizante y su descripción personal.
+            </p>
+        </section>
+        <section>
+            <h3>Meteorología</h3>
+            <p>
+                Proporciona la información geográfica y demográfica de la localidad de salida de la etapa (Puçol)
+                gestionada dinámicamente mediante la clase Ciudad en el script ciudad.js (gentilicio, población y coordenadas
+                geográficas de latitud y longitud). Asimismo, mediante la biblioteca jQuery se realiza el consumo del servicio web
+                de OpenWeatherMap a través de peticiones AJAX para obtener los datos climáticos en formato XML para el día actual.
+                Dicha información se procesa y se añade dinámicamente en el documento dentro de una sección con el encabezado
+                "El tiempo meteorológico hoy (dd/MM/YYYY)", mostrando en primer lugar el icono oficial representativo de las condiciones
+                ambientales y, a continuación, una lista no ordenada con los parámetros meteorológicos esenciales: temperatura actual,
+                sensación térmica, humedad, presión atmosférica, velocidad y dirección del viento, y las horas locales de salida y puesta del sol.
+            </p>
+        </section>
+        <section>
+            <h3>Administración</h3>
+            <p>
+                Accesible desde el enlace "Admin" del área de herramientas de cualquier página del sitio (php/admin.php),
+                proporciona la zona privada de administración de la base de datos MySQL lavuelta2026 bajo el patrón MVC
+                (admin.php, ControladorAdmin, Autenticacion y GestorBaseDatos) con flujo Post/Redirect/Get. Tras iniciar
+                sesión con las credenciales de administrador, permite crear, borrar y reinicializar la base de datos,
+                así como importar los datos oficiales desde los ficheros etapas.csv (CSV), lavuelta.json (JSON),
+                abandonos.xml (XML) y obtener las clasificaciones de las etapas mediante la clase ScraperVuelta y etapa21.csv.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Alejandro Fernández García</p>
+        <address>
+            <a href="mailto:UO295813@uniovi.es">UO295813@uniovi.es</a>
+        </address>
+    </footer>
+
+</body>
+
+</html>
