@@ -1,26 +1,38 @@
 "use strict";
 
 class Buscador {
+    #lupa = null;
+    #input = null;
+
     /**
-     * Inicializa el buscador localizando el icono de lupa y el campo de búsqueda.
+     * Inicializa el buscador preparando la localización del icono de lupa y el campo de búsqueda.
      */
     constructor() {
-        this.lupa = document.querySelector("search label img") || document.querySelector("search img");
-        this.input = document.querySelector("search input");
-        this.inicializar();
+        if (typeof document === "undefined") {
+            return;
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", this.inicializar.bind(this));
+        } else {
+            this.inicializar();
+        }
     }
 
     /**
-     * Asocia los eventos de clic en la lupa y pulsación de Enter en el campo de texto.
+     * Localiza los controles y asocia los eventos de clic en la lupa y pulsación de Enter en el campo de texto.
      * @returns {void}
      */
     inicializar() {
-        if (this.lupa) {
-            this.lupa.addEventListener("click", this.buscar.bind(this));
+        this.#lupa = document.querySelector("search label img") || document.querySelector("search img");
+        this.#input = document.querySelector("search input");
+
+        if (this.#lupa) {
+            this.#lupa.addEventListener("click", this.buscar.bind(this));
         }
 
-        if (this.input) {
-            this.input.addEventListener("keydown", (event) => {
+        if (this.#input) {
+            this.#input.addEventListener("keydown", (event) => {
                 if (event.key === "Enter") {
                     event.preventDefault();
                     this.buscar();
@@ -37,7 +49,7 @@ class Buscador {
         this.limpiar_busqueda();
 
         const resultados = [];
-        const input = this.input || document.querySelector("search input");
+        const input = this.#input || document.querySelector("search input");
         const texto = input ? input.value.trim() : "";
 
         if (texto === "") {

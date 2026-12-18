@@ -51,25 +51,15 @@ class Ciudad {
     }
 
     /**
-     * Crea una lista HTML no ordenada con el gentilicio y la población de la ciudad.
-     * @returns {HTMLUListElement} Elemento <ul> con la información secundaria.
+     * Devuelve la información secundaria de la ciudad (gentilicio y población) como cadena HTML de lista no ordenada.
+     * @returns {string} Cadena HTML con el elemento <ul> de información secundaria.
      */
     getInformacionSecundaria() {
         const poblacionTexto = typeof this.poblacion === "number"
             ? `${this.poblacion} habitantes`
             : this.poblacion;
 
-        const ul = document.createElement("ul");
-
-        const liGentilicio = document.createElement("li");
-        liGentilicio.textContent = `Gentilicio: ${this.gentilicio}`;
-        ul.appendChild(liGentilicio);
-
-        const liPoblacion = document.createElement("li");
-        liPoblacion.textContent = `Población: ${poblacionTexto}`;
-        ul.appendChild(liPoblacion);
-
-        return ul;
+        return `<ul><li>Gentilicio: ${this.gentilicio}</li><li>Población: ${poblacionTexto}</li></ul>`;
     }
 
     /**
@@ -185,16 +175,21 @@ class Ciudad {
         const amanecer = $("sun", datos).attr("rise");
         const oscurecer = $("sun", datos).attr("set");
 
-        const minutosZonaHoraria = new Date().getTimezoneOffset();
-        const amanecerMiliSeg1970 = Date.parse(amanecer) - minutosZonaHoraria * 60 * 1000;
-        const amanecerLocal = !Number.isNaN(amanecerMiliSeg1970)
-            ? new Date(amanecerMiliSeg1970).toLocaleTimeString("es-ES")
-            : amanecer;
+        const formatearHoraUTC = (cadenaFecha) => {
+            if (!cadenaFecha) {
+                return "No disponible";
+            }
+            const fechaISO = /(?:Z|[+-]\d{2}:\d{2})$/.test(cadenaFecha)
+                ? cadenaFecha
+                : `${cadenaFecha}Z`;
+            const fecha = new Date(fechaISO);
+            return Number.isNaN(fecha.getTime())
+                ? cadenaFecha
+                : fecha.toLocaleTimeString("es-ES");
+        };
 
-        const oscurecerMiliSeg1970 = Date.parse(oscurecer) - minutosZonaHoraria * 60 * 1000;
-        const oscurecerLocal = !Number.isNaN(oscurecerMiliSeg1970)
-            ? new Date(oscurecerMiliSeg1970).toLocaleTimeString("es-ES")
-            : oscurecer;
+        const amanecerLocal = formatearHoraUTC(amanecer);
+        const oscurecerLocal = formatearHoraUTC(oscurecer);
 
         const icono = $("weather", datos).attr("icon");
         const descripcion = $("weather", datos).attr("value");
@@ -272,19 +267,21 @@ class Ciudad {
         const $ul = $("<ul></ul>");
         const unidadTemp = m.temperaturaUnit === "celsius" ? "°C" : (m.temperaturaUnit || "°C");
 
-        $ul.append($("<li></li>").text(`Temperatura actual: ${m.temperatura} ${unidadTemp}`));
-        $ul.append($("<li></li>").text(`Sensación térmica: ${m.sensacionTermica} ${unidadTemp}`));
-        $ul.append($("<li></li>").text(`Humedad: ${m.humedad} ${m.humedadUnit || "%"}`));
-        $ul.append($("<li></li>").text(`Presión atmosférica: ${m.presion} ${m.presionUnit || "hPa"}`));
-        $ul.append($("<li></li>").text(`Velocidad del viento: ${m.velocidadViento} m/s`));
+        $ul.append($("<li></li>").text(`Temperatura actual: ${m.temperatura ?? "No disponible"} ${unidadTemp}`));
+        $ul.append($("<li></li>").text(`Sensación térmica: ${m.sensacionTermica ?? "No disponible"} ${unidadTemp}`));
+        $ul.append($("<li></li>").text(`Humedad: ${m.humedad ?? "No disponible"} ${m.humedadUnit || "%"}`));
+        $ul.append($("<li></li>").text(`Presión atmosférica: ${m.presion ?? "No disponible"} ${m.presionUnit || "hPa"}`));
+        $ul.append($("<li></li>").text(`Velocidad del viento: ${m.velocidadViento ?? "No disponible"} m/s`));
 
-        let direccionTexto = `${m.direccionViento}°`;
+        let direccionTexto = m.direccionViento !== undefined && m.direccionViento !== null
+            ? `${m.direccionViento}°`
+            : "No disponible";
         if (m.nombreDireccionViento || m.codigoViento) {
             direccionTexto += ` (${m.nombreDireccionViento || m.codigoViento})`;
         }
         $ul.append($("<li></li>").text(`Dirección del viento: ${direccionTexto}`));
-        $ul.append($("<li></li>").text(`Hora de salida del sol: ${m.horaSalidaSol}`));
-        $ul.append($("<li></li>").text(`Hora de puesta del sol: ${m.horaPuestaSol}`));
+        $ul.append($("<li></li>").text(`Hora de salida del sol: ${m.horaSalidaSol ?? "No disponible"}`));
+        $ul.append($("<li></li>").text(`Hora de puesta del sol: ${m.horaPuestaSol ?? "No disponible"}`));
 
         $seccion.append($h3);
         if (rutaIcono) {
@@ -321,7 +318,12 @@ class Ciudad {
             const $h3Ciudad = $("<h3></h3>").text(`Datos de la localidad de salida: ${this.getCiudad()} (${this.getPais()})`);
             $secCiudad.append($h3Ciudad);
             $secCiudad.append(this.getInformacionSecundaria());
-            $("main").append($secCiudad);
+            const $h2Meteo = $("main h2").first();
+            if ($h2Meteo.length > 0) {
+                $h2Meteo.after($secCiudad);
+            } else {
+                $("main").append($secCiudad);
+            }
 
             if (this.coordenadas) {
                 this.escribeCoordenadas();

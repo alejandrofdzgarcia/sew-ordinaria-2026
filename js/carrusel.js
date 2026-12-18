@@ -1,6 +1,9 @@
 "use strict";
 
 class Carrusel {
+    #intervalo = null;
+    #imagen = null;
+
     /**
      * Crea una instancia del carrusel fotográfico con el término de búsqueda indicado.
      * @param {string} [busqueda="lavuelta2026"] Término o etiquetas de búsqueda en Flickr.
@@ -14,7 +17,6 @@ class Carrusel {
         this.imagenes = this.fotografias;
         this.datosJSON = null;
         this.datos = null;
-        this.intervalo = null;
     }
 
     /**
@@ -218,6 +220,7 @@ class Carrusel {
                 src: foto.url,
                 alt: foto.titulo || "Instantánea de LaVuelta"
             });
+            this.#imagen = $imagen;
 
             $articulo.append($encabezado);
             $articulo.append($imagen);
@@ -230,16 +233,17 @@ class Carrusel {
                 $contenedor.append($articulo);
             }
         } else {
-            $articulo.find("img").attr({
+            this.#imagen = $articulo.find("img").first();
+            this.#imagen.attr({
                 src: foto.url,
                 alt: foto.titulo || "Instantánea de LaVuelta"
             });
         }
 
-        if (this.intervalo) {
-            clearInterval(this.intervalo);
+        if (this.#intervalo) {
+            clearInterval(this.#intervalo);
         }
-        this.intervalo = setInterval(this.cambiarFotografia.bind(this), 3000);
+        this.#intervalo = setInterval(this.cambiarFotografia.bind(this), 3000);
 
         return $articulo;
     }
@@ -260,12 +264,8 @@ class Carrusel {
         }
 
         const foto = this.fotografias[this.actual];
-        if (foto) {
-            const $imagen = $("article h2 + img").length
-                ? $("article h2 + img")
-                : $("article img");
-
-            $imagen.attr({
+        if (foto && this.#imagen && this.#imagen.length) {
+            this.#imagen.attr({
                 src: foto.url,
                 alt: foto.titulo || "Instantánea de LaVuelta"
             });

@@ -99,13 +99,8 @@ class Etapa {
         }
 
         try {
-            let xmlDoc;
-            if (typeof $ !== "undefined" && typeof $.parseXML === "function") {
-                xmlDoc = $.parseXML(this.xml);
-            } else {
-                const parser = new DOMParser();
-                xmlDoc = parser.parseFromString(this.xml, "application/xml");
-            }
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(this.xml, "application/xml");
 
             if (xmlDoc.querySelector("parsererror")) {
                 return null;
@@ -698,8 +693,42 @@ class CargadorKML {
             return this.xml;
         } catch (error) {
             console.error("Error al leer el archivo KML:", error);
+            this.#mostrarErrorMapa("No se ha podido cargar el recorrido KML en el mapa dinámico.");
             return null;
         }
+    }
+
+    /**
+     * Muestra un mensaje de error en la sección del mapa dinámico cuando falla la lectura del KML.
+     * @param {string} mensaje Texto descriptivo del error.
+     * @returns {void}
+     */
+    #mostrarErrorMapa(mensaje) {
+        if (typeof document === "undefined") {
+            return;
+        }
+
+        const main = document.querySelector("main") || document.body;
+        if (!main) {
+            return;
+        }
+
+        const seccionExistente = Array.from(main.querySelectorAll("section")).find((sec) => {
+            const encabezado = sec.querySelector("h3");
+            return encabezado && encabezado.textContent.trim() === "Mapa dinámico";
+        });
+        if (seccionExistente) {
+            seccionExistente.remove();
+        }
+
+        const seccion = document.createElement("section");
+        const h3 = document.createElement("h3");
+        h3.textContent = "Mapa dinámico";
+        const p = document.createElement("p");
+        p.textContent = mensaje;
+        seccion.appendChild(h3);
+        seccion.appendChild(p);
+        main.appendChild(seccion);
     }
 
     /**
@@ -712,13 +741,8 @@ class CargadorKML {
             return null;
         }
 
-        let kmlDoc;
-        if (typeof $ !== "undefined" && typeof $.parseXML === "function") {
-            kmlDoc = $.parseXML(contenidoKML);
-        } else {
-            const parser = new DOMParser();
-            kmlDoc = parser.parseFromString(contenidoKML, "application/xml");
-        }
+        const parser = new DOMParser();
+        const kmlDoc = parser.parseFromString(contenidoKML, "application/xml");
 
         if (!kmlDoc || kmlDoc.querySelector("parsererror")) {
             throw new Error("El archivo KML no es un documento XML válido.");

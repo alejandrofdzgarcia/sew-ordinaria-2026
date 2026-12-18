@@ -70,14 +70,10 @@ class Noticias {
     }
 
     /**
-     * Crea o actualiza en el DOM la sección de noticias con titular, entradilla y enlace a la fuente.
-     * @returns {Object} Objeto jQuery de la sección de noticias insertada o actualizada.
+     * Localiza la sección de noticias existente en el DOM o crea una nueva debajo del carrusel.
+     * @returns {Object} Objeto jQuery de la sección de noticias limpia y lista para rellenar.
      */
-    mostrarNoticias() {
-        if ((!this.noticias || this.noticias.length === 0) && this.datosJSON) {
-            this.procesarInformacion(this.datosJSON);
-        }
-
+    #obtenerSeccionNoticias() {
         const $contenedor = $("main").length ? $("main") : $("body");
 
         let $seccion = $contenedor.children("section").filter(function () {
@@ -96,6 +92,20 @@ class Noticias {
             $seccion.empty();
         }
 
+        return $seccion;
+    }
+
+    /**
+     * Crea o actualiza en el DOM la sección de noticias con titular, entradilla y enlace a la fuente.
+     * @returns {Object} Objeto jQuery de la sección de noticias insertada o actualizada.
+     */
+    mostrarNoticias() {
+        if ((!this.noticias || this.noticias.length === 0) && this.datosJSON) {
+            this.procesarInformacion(this.datosJSON);
+        }
+
+        const $seccion = this.#obtenerSeccionNoticias();
+
         const $tituloSeccion = $("<h3></h3>").text("Noticias");
         $seccion.append($tituloSeccion);
 
@@ -113,7 +123,9 @@ class Noticias {
             const $enlace = $("<a></a>")
                 .attr({
                     href: noticia.enlace || "#",
-                    title: noticia.titular || "Leer noticia completa"
+                    title: noticia.titular || "Leer noticia completa",
+                    target: "_blank",
+                    rel: "noopener noreferrer"
                 })
                 .text(noticia.fuente || noticia.enlace || "Leer noticia completa");
             $fuente.append($enlace);
@@ -134,23 +146,7 @@ class Noticias {
             return;
         }
 
-        const $contenedor = $("main").length ? $("main") : $("body");
-        let $seccion = $contenedor.children("section").filter(function () {
-            return $(this).children("h3").text().trim() === "Noticias";
-        });
-
-        if ($seccion.length === 0) {
-            $seccion = $("<section></section>");
-            const $carrusel = $contenedor.children("article").last();
-            if ($carrusel.length > 0) {
-                $carrusel.after($seccion);
-            } else {
-                $contenedor.append($seccion);
-            }
-        } else {
-            $seccion.empty();
-        }
-
+        const $seccion = this.#obtenerSeccionNoticias();
         $seccion.append($("<h3></h3>").text("Noticias"));
         $seccion.append($("<p></p>").text(mensaje));
     }

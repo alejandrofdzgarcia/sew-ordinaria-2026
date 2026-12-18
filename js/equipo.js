@@ -115,21 +115,11 @@ class Equipo {
     }
 
     /**
-     * Genera una lista HTML no ordenada con el director y la categoría del equipo.
-     * @returns {HTMLUListElement} Elemento <ul> con la información secundaria.
+     * Devuelve la información secundaria del equipo (director y categoría) como cadena HTML de lista no ordenada.
+     * @returns {string} Cadena HTML con el elemento <ul> de información secundaria.
      */
     getInformacionSecundaria() {
-        const ul = document.createElement("ul");
-
-        const liDirector = document.createElement("li");
-        liDirector.textContent = `Director: ${this.director}`;
-        ul.appendChild(liDirector);
-
-        const liCategoria = document.createElement("li");
-        liCategoria.textContent = `Categoría: ${this.categoria}`;
-        ul.appendChild(liCategoria);
-
-        return ul;
+        return `<ul><li>Director: ${this.director}</li><li>Categoría: ${this.categoria}</li></ul>`;
     }
 
     /**
@@ -164,7 +154,7 @@ class Equipo {
         encabezadoEquipo.textContent = `${this.datosBasicos()} - ${this.getPais()}`;
         seccionEquipo.appendChild(encabezadoEquipo);
 
-        seccionEquipo.appendChild(this.getInformacionSecundaria());
+        seccionEquipo.insertAdjacentHTML("beforeend", this.getInformacionSecundaria());
 
         const encabezadoH2 = Array.from(document.querySelectorAll("h2")).find(h =>
             h.textContent.trim().toLowerCase().includes("equipo")
@@ -229,6 +219,7 @@ class Equipo {
         }) || document.querySelector("main");
 
         if (seccionAlineacion) {
+            seccionAlineacion.querySelectorAll("p").forEach(p => p.remove());
             const parrafoError = document.createElement("p");
             parrafoError.textContent = mensaje;
             seccionAlineacion.appendChild(parrafoError);
@@ -276,7 +267,7 @@ class Equipo {
         const articulosPrevios = seccionAlineacion.querySelectorAll("article");
         articulosPrevios.forEach(art => art.remove());
 
-        const corredoresOrdenados = [...this.alineacion].sort((a, b) => Number(a.getDorsal()) - Number(b.getDorsal()));
+        const corredoresOrdenados = this.alineacion.toSorted((a, b) => Number(a.getDorsal()) - Number(b.getDorsal()));
 
         corredoresOrdenados.forEach(ciclista => {
             const articulo = document.createElement("article");
