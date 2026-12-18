@@ -38,7 +38,6 @@
     --color-secundario: #FDF1D3;
     --color-blanco: #FFFFFF;
     --color-negro: #000000;
-    --color-resaltado: #FFFF00;
 }
 
 /* Especificidad: 001 */
@@ -66,8 +65,7 @@ h4 {
 /* Especificidad: 002, 002 */
 header a,
 footer a {
-    background-color: var(--color-principal);
-    color: var(--color-secundario);
+    color: var(--color-secundario); /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
     text-decoration: none;
 }
 
@@ -169,12 +167,6 @@ search {
 /* Especificidad: 011 */
 input[type="search"] {
     border: none;
-}
-
-/* Especificidad: 001 */
-mark {
-    background-color: var(--color-resaltado);
-    color: var(--color-negro);
 }
 
 /* Especificidad: 003 */
