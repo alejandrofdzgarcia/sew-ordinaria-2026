@@ -13,20 +13,20 @@
  * =====================================================
  * Gama cromática y estudio de contraste
  * =====================================================
- * Color principal MARRÓN #684B41 se puede combinar con:
- *   - Color secundario - Contraste de 7.04:1 (AAA)
- *   - Color blanco - Contraste de 7.86:1 (AAA)
+ * Color principal AZUL #1A1AFF se puede combinar con:
+ *   - Color secundario - Contraste de 7.09:1 (AAA)
+ *   - Color blanco - Contraste de 7.97:1 (AAA)
  *
- * Color secundario ROSADO #F9F0F5 se puede combinar con:
- *   - Color principal - Contraste de 7.04:1 (AAA)
- *   - Color negro - Contraste de 18.81:1 (AAA)
+ * Color secundario CREMA #FDF1D3 se puede combinar con:
+ *   - Color principal - Contraste de 7.09:1 (AAA)
+ *   - Color negro - Contraste de 18.70:1 (AAA)
  *
  * Color blanco BLANCO #FFFFFF se puede combinar con:
- *   - Color principal - Contraste de 7.86:1 (AAA)
+ *   - Color principal - Contraste de 7.97:1 (AAA)
  *   - Color negro - Contraste de 21.00:1 (AAA)
  *
  * Color negro NEGRO #000000 se puede combinar con:
- *   - Color secundario - Contraste de 18.81:1 (AAA)
+ *   - Color secundario - Contraste de 18.70:1 (AAA)
  *   - Color blanco - Contraste de 21.00:1 (AAA)
  * =====================================================
  */
@@ -34,8 +34,8 @@
 
 /* Especificidad: 010 */
 :root {
-    --color-principal: #684B41;
-    --color-secundario: #F9F0F5;
+    --color-principal: #1A1AFF;
+    --color-secundario: #FDF1D3;
     --color-blanco: #FFFFFF;
     --color-negro: #000000;
     --color-resaltado: #FFFF00;
