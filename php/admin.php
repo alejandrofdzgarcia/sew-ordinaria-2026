@@ -6,7 +6,6 @@ require_once 'controladorAdmin.php';
 $controlador = new ControladorAdmin();
 $contenidoMain = $controlador->obtenerContenidoMain();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
