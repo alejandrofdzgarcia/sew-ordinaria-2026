@@ -4,7 +4,7 @@
     <nombre>Puçol a Xeraco</nombre>
     <numero>8</numero>
     <longitud_etapa unidad="km">171</longitud_etapa>
-    <fecha>2026-04-12</fecha>
+    <fecha>2026-08-29</fecha>
     <tiempo_ganador>03:47:06</tiempo_ganador>
     <velocidad_media unidad="km/h">45.178</velocidad_media>
     <desnivel unidad="m">1270</desnivel>
@@ -246,7 +246,7 @@
                 <latitud unidad="grados">39.025018</latitud>
                 <altitud unidad="m">323</altitud>
             </coordenadas>
-            <distancia_salida unidad="km">149.0</distancia_salida>
+            <distancia_salida unidad="km">143.0</distancia_salida>
         </punto_anonimo>
         <punto_anonimo>
             <nombre_punto>La Drova</nombre_punto>

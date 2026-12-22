@@ -111,7 +111,7 @@ class Formulario {
         }
 
         const fechaEtapa = form.querySelector('input[name="fecha-etapa"]') || form.querySelector('input[name="fecha"]');
-        if (fechaEtapa && (fechaEtapa.value.trim() === "2026-04-12" || (fechaEtapa.dataset && fechaEtapa.dataset.respuesta === fechaEtapa.value.trim()))) {
+        if (fechaEtapa && (fechaEtapa.value.trim() === "2026-08-29" || (fechaEtapa.dataset && fechaEtapa.dataset.respuesta === fechaEtapa.value.trim()))) {
             this.puntuacion++;
         }
 

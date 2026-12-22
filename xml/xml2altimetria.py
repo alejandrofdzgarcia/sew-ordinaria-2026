@@ -7,6 +7,8 @@ utilizando expresiones XPath.
 @version 1.0 
 """
 
+import os
+import sys
 import xml.etree.ElementTree as ET
 
 class Svg(object):
@@ -17,7 +19,14 @@ class Svg(object):
         """
         Crea el elemento raíz, el espacio de nombres y la versión
         """
-        self.raiz = ET.Element('svg', xmlns="http://www.w3.org/2000/svg", version="2.0", width="1000", height="600")
+        self.raiz = ET.Element(
+            'svg',
+            xmlns="http://www.w3.org/2000/svg",
+            version="2.0",
+            viewBox="0 0 1000 600",
+            width="640",
+            height="384"
+        )
 
     def addPolyline(self, points, stroke, strokeWidth, fill):
         """
@@ -36,9 +45,11 @@ class Svg(object):
         ET.SubElement(self.raiz, 'text',
                       x=x,
                       y=y,
-                      fontFamily=fontFamily,
-                      fontSize=fontSize,
-                      style=style).text = texto
+                      style=style,
+                      attrib={
+                          'font-family': fontFamily,
+                          'font-size': fontSize
+                      }).text = texto
 
     def escribir(self, nombreArchivoSVG):
         """
@@ -83,7 +94,7 @@ class Altimetria(object):
     """
     Clase que procesa el XML de la etapa y utiliza la clase Svg para generar el perfil
     """
-    def __init__(self, archivoXML):
+    def __init__(self, archivoXML="etapaEsquema.xml"):
         """
         Inicializa la clase con el nombre del archivo XML y las listas de datos
         """
@@ -96,6 +107,7 @@ class Altimetria(object):
         """
         Extrae la distancia, altitud y nombre de los puntos utilizando expresiones XPath
         """
+        self.puntos = []
         arbol = ET.parse(self.archivoXML)
         raiz = arbol.getroot()
         
@@ -105,11 +117,17 @@ class Altimetria(object):
         nom_salida = salida.find('.//u:ciudad', self.ns).text
         self.puntos.append((0.0, alt_salida, nom_salida))
         
-        # 2. Hitos (Puertos de montaña)
+        # 2. Hitos (Puertos de montaña y Sprints)
         for puerto in raiz.findall('.//u:hitos/u:puerto_montana', self.ns):
             dist = float(puerto.find('u:distancia_salida', self.ns).text)
             alt = float(puerto.find('.//u:altitud', self.ns).text)
             self.puntos.append((dist, alt, "Puerto Montaña"))
+
+        for sprint in raiz.findall('.//u:hitos/u:sprint', self.ns):
+            dist = float(sprint.find('u:distancia_salida', self.ns).text)
+            alt = float(sprint.find('.//u:altitud', self.ns).text)
+            tipo = sprint.attrib.get('tipo', 'intermedio')
+            self.puntos.append((dist, alt, f"Sprint ({tipo})"))
 
         # 3. Puntos Anónimos (ciudades, pueblos de paso)
         for punto in raiz.findall('.//u:puntos_anonimos/u:punto_anonimo', self.ns):
@@ -146,6 +164,9 @@ class Altimetria(object):
         # Se inicia el string de coordenadas en la esquina inferior izquierda
         coordenadas = f"{margen_izq},{suelo_y} "
 
+        ultimo_x_texto = None
+        separacion_min_texto = 15.0
+
         # Se recorren los puntos extraídos del XML
         for dist, alt, nombre in self.puntos:
             x = margen_izq + (dist / max_distancia) * ancho_dibujo
@@ -154,8 +175,12 @@ class Altimetria(object):
             coordenadas += f"{x},{y} "
             
             if nombre:
+                x_texto = x - 6
+                if ultimo_x_texto is not None and x_texto < ultimo_x_texto + separacion_min_texto:
+                    x_texto = ultimo_x_texto + separacion_min_texto
+                ultimo_x_texto = x_texto
                 estilo_vert = "writing-mode: tb; glyph-orientation-vertical: 0;"
-                nuevoSVG.addText(nombre, str(x - 6), str(suelo_y + 10), 'Verdana', '14', estilo_vert)
+                nuevoSVG.addText(nombre, str(x_texto), str(suelo_y + 10), 'Verdana', '14', estilo_vert)
 
         # Se cierra el polígono en la esquina inferior derecha y luego vuelve a la izquierda
         ultimo_x = margen_izq + ancho_dibujo
@@ -168,18 +193,28 @@ class Altimetria(object):
         nuevoSVG.escribir(nombreSVG)
         print("Creado el archivo: ", nombreSVG)
 
+    def main(self):
+        """
+        Punto de entrada principal de la clase Altimetria
+        """
+        print(Altimetria.__doc__)
 
-def main():
-    
-    print(Altimetria.__doc__)
+        nombreXML = self.archivoXML
+        if not os.path.exists(nombreXML) and os.path.exists("xml/etapaEsquema.xml"):
+            nombreXML = "xml/etapaEsquema.xml"
 
-    """Prueba de la clase Altimetria"""
-    nombreXML = "etapaEsquema.xml"
-    nombreSVG = "altimetria.svg"
+        nombreSVG = "altimetria.svg"
 
-    perfil = Altimetria(nombreXML)
-    perfil.extraerDatos()
-    perfil.generarSVG(nombreSVG)
-    
+        if len(sys.argv) > 1:
+            nombreXML = sys.argv[1]
+        if len(sys.argv) > 2:
+            nombreSVG = sys.argv[2]
+
+        self.archivoXML = nombreXML
+        self.extraerDatos()
+        self.generarSVG(nombreSVG)
+
+
 if __name__ == "__main__":
-    main()
+    perfil = Altimetria()
+    perfil.main()
