@@ -223,7 +223,6 @@ main > section > div {
     header nav.abierto {
         display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
         flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
-        gap: 0.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0.5em */
     }
 
     /* Especificidad: 003 */

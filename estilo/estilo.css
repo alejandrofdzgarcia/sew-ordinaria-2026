@@ -139,7 +139,7 @@ caption {
 /* Especificidad: 001, 001 */
 th,
 td {
-    border: 1px solid var(--color-principal);
+    border: 0.0625em solid var(--color-principal);
 }
 
 /* Especificidad: 001 */
@@ -161,7 +161,7 @@ tbody td {
 
 /* Especificidad: 001 */
 search {
-    border: 1px solid var(--color-principal);
+    border: 0.0625em solid var(--color-principal);
 }
 
 /* Especificidad: 011 */
@@ -171,5 +171,5 @@ input[type="search"] {
 
 /* Especificidad: 003 */
 main>section>div {
-    border: 1px solid var(--color-principal);
+    border: 0.0625em solid var(--color-principal);
 }
